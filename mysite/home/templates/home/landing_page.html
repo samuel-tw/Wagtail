@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{{ page.hero_title }}</h1>
+      {% if page.hero_subtitle %}<p>{{ page.hero_subtitle }}</p>{% endif %}
+      {% if page.cta_label and page.cta_url %}
+        <p><a class="btn" href="{{ page.cta_url }}">{{ page.cta_label }}</a></p>
+      {% endif %}
+    </div>
+    {% if page.hero_image %}
+      <div class="hero-img">
+        {% image page.hero_image fill-1200x600 as hero %}
+        <img src="{{ hero.url }}" alt="{{ page.hero_title }}">
+      </div>
+    {% endif %}
+  </section>
+
+  {% if page.features.all %}
+  <section class="features">
+    <h2>Features</h2>
+    <div class="grid">
+      {% for f in page.features.all %}
+        <article class="feature">
+          {% if f.icon %}{% image f.icon fill-128x128 class="icon" %}{% endif %}
+          <h3>{{ f.title }}</h3>
+          {% if f.description %}<p>{{ f.description }}</p>{% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.testimonials.all %}
+  <section class="testimonials">
+    <h2>Testimonials</h2>
+    <div class="list">
+      {% for t in page.testimonials.all %}
+        <blockquote>
+          <p>“{{ t.quote }}”</p>
+          <footer>
+            {% if t.avatar %}{% image t.avatar fill-48x48 class="avatar" %}{% endif %}
+            <strong>{{ t.author_name }}</strong>
+            {% if t.author_title %}<span> — {{ t.author_title }}</span>{% endif %}
+          </footer>
+        </blockquote>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if page.faqs.all %}
+  <section class="faq">
+    <h2>FAQ</h2>
+    <div class="items">
+      {% for q in page.faqs.all %}
+        <details>
+          <summary>{{ q.question }}</summary>
+          <div class="answer">
+            {{ q.answer|richtext }}
+          </div>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endblock %}
